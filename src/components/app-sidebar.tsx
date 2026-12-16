@@ -54,7 +54,7 @@ export function AppSidebar({
       )}
       <aside
         className={cn(
-          "w-64 bg-sidebar text-sidebar-foreground flex flex-col h-screen fixed inset-y-0 left-0 z-40 transition-[transform,visibility] md:sticky md:top-0 md:translate-x-0",
+          "w-64 bg-sidebar text-sidebar-foreground flex flex-col h-screen fixed inset-y-0 left-0 z-40 transition-[translate,visibility] md:sticky md:top-0 md:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full invisible md:visible",
         )}
       >
