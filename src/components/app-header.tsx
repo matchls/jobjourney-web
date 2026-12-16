@@ -4,7 +4,13 @@ import Link from "next/link";
 import { Bell, HelpCircle, Menu, Search } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 
-export function AppHeader({ onMenuClick }: { onMenuClick: () => void }) {
+export function AppHeader({
+  open,
+  onMenuClick,
+}: {
+  open: boolean;
+  onMenuClick: () => void;
+}) {
   const { user } = useAuth();
 
   const initials = user?.name
@@ -21,6 +27,7 @@ export function AppHeader({ onMenuClick }: { onMenuClick: () => void }) {
       <button
         onClick={onMenuClick}
         aria-label="Ouvrir le menu"
+        aria-expanded={open}
         className="p-2 -ml-2 text-muted-foreground hover:text-foreground md:hidden"
       >
         <Menu size={20} />
