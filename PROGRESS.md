@@ -137,6 +137,8 @@
 - Audit de clôture sécurité frontend + API (issue #41)
 - Navigation responsive sur mobile, première version (PR #54)
 
+- En-têtes de sécurité frontend (issue #48) : `next.config.ts` envoie sur toutes les routes `Content-Security-Policy: frame-ancestors 'none'` (anti-clickjacking), `X-Content-Type-Options: nosniff` et `Referrer-Policy: strict-origin-when-cross-origin` ; `X-Powered-By` désactivé. Pas de CSP complète ni de Permissions-Policy (hors périmètre / non justifiée)
+
 ## 🔄 En cours
 
 - Navigation responsive sur mobile, suite de la PR #54 — PR #56 ouverte (`fix/mobile-responsive-sidebar`), en attente de relecture
@@ -146,9 +148,8 @@
 Issues ouvertes, dans l'ordre recommandé :
 
 1. #51 — Corriger l'onglet Recherche (bug) — PR #53 ouverte
-2. #48 — En-têtes de sécurité frontend essentiels
-3. #42 à #45 — Audits de clôture : technique, produit/UX/a11y, production/CI, portfolio/doc
-4. #46 — Synthèse finale des audits (en dernier)
+2. #42 à #45 — Audits de clôture : technique, produit/UX/a11y, production/CI, portfolio/doc
+3. #46 — Synthèse finale des audits (en dernier)
 
 Documentation : le `README.md` est encore celui de `create-next-app` → à réécrire (couvert par #45).
 
