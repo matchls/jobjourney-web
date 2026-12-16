@@ -127,7 +127,7 @@
   - 17 tests ajoutés (148 au total) : 11 unitaires (les trois formes de refus, indépendance à la formulation, autre champ ignoré, `fieldErrors` vide ou absent, autres erreurs, non-`ApiError`) et 6 d'intégration passant par le vrai client API — donc couvrant aussi la propagation des `fieldErrors` — dont le garde-fou local qui bloque toujours sans appel réseau et un texte pile à la limite qui part bien
 - CRUD complet côté frontend (ex-« Plan V1 ») : bouton « + » par colonne Kanban, modification d'une candidature, ajout/suppression d'étapes d'entretien et de tâches de préparation, suppression d'une candidature avec confirmation
 - Tags de compétences exploitables (V1.1, issue #9 → PR #18) : débloqué une fois l'API `/skills` livrée côté `jobjourney-api`
-- Score de préparation amélioré (V1.1, PR #19)
+- Score de préparation amélioré (V1.1, issue #10 → PR #19)
 - Page Progression branchée sur les vraies données (V1.1, issue #11)
 - Connexion Google côté frontend (V1.1, issue #12)
 - CI GitHub Actions : lint, build et tests (issue #37)
@@ -135,16 +135,17 @@
 - Choix du statut initial « Candidaté » / « À cibler » à la création (issue #49)
 - Mise à jour de Next.js et assainissement des dépendances (issue #47)
 - Audit de clôture sécurité frontend + API (issue #41)
+- Navigation responsive sur mobile, première version (PR #54)
 
 ## 🔄 En cours
 
-- Navigation responsive sur mobile — branche `fix/mobile-responsive-sidebar`, commit prêt, PR pas encore ouverte
+- Navigation responsive sur mobile, suite de la PR #54 — PR #56 ouverte (`fix/mobile-responsive-sidebar`), en attente de relecture
 
 ## ⏭️ Prochaine étape
 
 Issues ouvertes, dans l'ordre recommandé :
 
-1. #51 — Corriger l'onglet Recherche (bug)
+1. #51 — Corriger l'onglet Recherche (bug) — PR #53 ouverte
 2. #48 — En-têtes de sécurité frontend essentiels
 3. #42 à #45 — Audits de clôture : technique, produit/UX/a11y, production/CI, portfolio/doc
 4. #46 — Synthèse finale des audits (en dernier)
@@ -173,5 +174,5 @@ Documentation : le `README.md` est encore celui de `create-next-app` → à ré�
 - Palette : Material You tokens extraits des maquettes Stitch (hex)
 - Dark mode désactivé volontairement (override CSS)
 - Fonctionnalité qui touche les deux dépôts : une issue par dépôt, liées par `Depends on matchls/jobjourney-api#N` ; contrat (route, corps, réponse, codes d'erreur) écrit dans l'issue API ; API fusionnée et déployée avant la PR frontend ; changements API additifs uniquement
-- Google OAuth → reporté en V1, livré en V1.1 (issue #12)
+- Google OAuth : hors V1, livré en V1.1 (issue #12)
 - Pas de librairie de dates ajoutée (date-fns, dayjs...) pour le temps relatif — fonction maison suffisante pour le besoin (jours/semaines/mois)
