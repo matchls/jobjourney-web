@@ -125,100 +125,45 @@
   - `src/lib/api.ts` — `ApiError` porte désormais `fieldErrors` en plus de `status`/`code`. Ajout purement additif : la construction du `message` est inchangée, donc aucun message existant ne bouge
   - Aucun changement du contrat `POST /applications/parse-offer`, aucun changement backend, aucune dépendance ajoutée
   - 17 tests ajoutés (148 au total) : 11 unitaires (les trois formes de refus, indépendance à la formulation, autre champ ignoré, `fieldErrors` vide ou absent, autres erreurs, non-`ApiError`) et 6 d'intégration passant par le vrai client API — donc couvrant aussi la propagation des `fieldErrors` — dont le garde-fou local qui bloque toujours sans appel réseau et un texte pile à la limite qui part bien
-
-## ⏭️ Plan V1 — Fonctionnalités manquantes
-
-### 1. Bouton "+" Kanban (30 min)
-
-- Passer `defaultStatus` prop au composant `NewApplicationDialog`
-- Le dialog pré-sélectionne le statut de la colonne à l'ouverture
-- Fichiers : `new-application-dialog.tsx`, `kanban-column.tsx`
-
-### 2. Modifier une candidature (~2h)
-
-- **Vérifier d'abord** que l'endpoint `PATCH /applications/:id` existe côté backend
-- `src/hooks/use-update-application.ts` — mutation PATCH
-- `src/app/(app)/applications/[id]/edit/page.tsx` — formulaire pré-rempli
-  - Champs : company, position, source, status, notes, appliedAt
-  - Même structure que le formulaire de création
-- Fichiers : nouveau hook + nouvelle page
-
-### 3. Ajouter / supprimer une étape d'entretien (~3h)
-
-- **Vérifier d'abord** que les endpoints `POST /applications/:id/steps` et `DELETE /steps/:id` existent
-- `src/hooks/use-create-interview-step.ts` — mutation POST
-- `src/hooks/use-delete-interview-step.ts` — mutation DELETE
-- Bouton "Ajouter une étape" dans `interview-steps.tsx` → ouvre un modal
-  - Champs : title, type (HR/TECHNICAL/FINAL/CUSTOM), scheduledAt
-- Bouton supprimer sur chaque étape (icône poubelle)
-- Fichiers : 2 nouveaux hooks + modification `interview-steps.tsx`
-
-### 4. Ajouter / supprimer une tâche de préparation (~2h)
-
-- **Vérifier d'abord** que les endpoints `POST /applications/:id/tasks` et `DELETE /tasks/:id` existent
-- `src/hooks/use-create-preparation-task.ts` — mutation POST
-- `src/hooks/use-delete-preparation-task.ts` — mutation DELETE
-- Formulaire inline sous la checklist : champ texte + bouton ajouter
-- Bouton supprimer sur chaque tâche
-- Fichiers : 2 nouveaux hooks + modification `preparation-tasks.tsx`
-
-### 5. Supprimer une candidature (~1h)
-
-- **Vérifier d'abord** que l'endpoint `DELETE /applications/:id` existe
-- `src/hooks/use-delete-application.ts` — mutation DELETE
-- Bouton "Supprimer" dans la page détail (avec confirmation)
-- Après suppression : redirect vers `/applications`
-- Fichiers : nouveau hook + modification `[id]/page.tsx`
-
----
-
-**Total estimé : ~8-9h guidées**
-**Ordre recommandé : 1 → 2 → 3 → 4 → 5**
-**Pré-requis : vérifier les endpoints backend avant chaque feature**
+- CRUD complet côté frontend (ex-« Plan V1 ») : bouton « + » par colonne Kanban, modification d'une candidature, ajout/suppression d'étapes d'entretien et de tâches de préparation, suppression d'une candidature avec confirmation
+- Tags de compétences exploitables (V1.1, issue #9 → PR #18) : débloqué une fois l'API `/skills` livrée côté `jobjourney-api`
+- Score de préparation amélioré (V1.1, issue #10 → PR #19)
+- Page Progression branchée sur les vraies données (V1.1, issue #11)
+- Connexion Google côté frontend (V1.1, issue #12)
+- CI GitHub Actions : lint, build et tests (issue #37)
+- Date du jour préremplie à la création (issue #39)
+- Choix du statut initial « Candidaté » / « À cibler » à la création (issue #49)
+- Mise à jour de Next.js et assainissement des dépendances (issue #47)
+- Audit de clôture sécurité frontend + API (issue #41)
+- Navigation responsive sur mobile, première version (PR #54)
 
 ## 🔄 En cours
 
-- (rien)
+- Navigation responsive sur mobile, suite de la PR #54 — PR #56 ouverte (`fix/mobile-responsive-sidebar`), en attente de relecture
 
-## ⛔ Bloqué — dépendance backend
+## ⏭️ Prochaine étape
 
-### Tags de compétences exploitables (V1.1, issue #9)
+Issues ouvertes, dans l'ordre recommandé :
 
-Investigation faite le 2026-07-31 sur `jobjourney-api` (branche `main` à jour, commit `ae0dc55`) : **l'API skills n'existe pas**, alors que le schéma Prisma modélise déjà la donnée. Aucun code métier frontend écrit sur `feature/usable-skills-tags` pour éviter de bricoler un faux stockage local — voir la PR de l'issue #9 pour le détail. Ce qui existe déjà côté backend vs ce qui manque :
+1. #51 — Corriger l'onglet Recherche (bug) — PR #53 ouverte
+2. #48 — En-têtes de sécurité frontend essentiels
+3. #42 à #45 — Audits de clôture : technique, produit/UX/a11y, production/CI, portfolio/doc
+4. #46 — Synthèse finale des audits (en dernier)
 
-**Déjà en place (schéma uniquement, `prisma/schema.prisma`) :**
-- `model Skill { id, name, userId, interviewSteps InterviewStep[], preparationTasks PreparationTask[] }`
-- Relation many-to-many `InterviewStep.skills <-> Skill.interviewSteps`
-- `PreparationTask.skillId` (FK optionnelle vers `Skill`)
+Documentation : le `README.md` est encore celui de `create-next-app` → à réécrire (couvert par #45).
 
-**Manquant côté backend (bloque tout le frontend) :**
-1. Aucune route `/skills` montée dans `src/app.ts` — pas de `GET/POST/PATCH/DELETE /skills`, pas de controller/service/validator dédiés (à créer sur le modèle de `user.controller.ts` : `select: { id, name, userId, createdAt, updatedAt }` filtré par `userId` du token).
-2. `interview-step.validator.ts` n'a aucun champ `skillIds` — impossible de rattacher une compétence à une étape d'entretien (ni en création ni en modification). `interview-step.service.ts` ne fait jamais de `connect`/`set` sur `skills`, et `getInterviewSteps`/`getApplicationById` n'incluent jamais `skills` dans la requête Prisma (`include`), donc même si la relation existait en DB elle ne serait pas renvoyée par l'API.
-3. `preparation-task.validator.ts` accepte déjà `skillId` en création/modification (`z.string().optional()`), mais c'est inexploitable en pratique : `application.service.ts#getApplicationById` récupère `preparationTasks` sans `include: { skill: true }`, donc le frontend ne reçoit que l'id brut, jamais le nom de la compétence — et sans endpoint `/skills`, impossible de résoudre cet id côté client.
+## 🔮 V1.1 — reste à faire
 
-**Travail backend nécessaire avant de reprendre le frontend :**
-- Créer `skill.routes.ts` + `skill.controller.ts` + `skill.service.ts` (+ validator zod) : CRUD complet scoping sur `userId`, monté sur `/skills` dans `app.ts`.
-- Étendre `interview-step.validator.ts`/`.service.ts` pour accepter `skillIds: string[]` en création/modification et faire `connect`/`set` sur la relation `skills`.
-- Ajouter `include: { skills: true }` sur les requêtes Prisma d'`interview-step.service.ts` qui retournent des steps.
-- Ajouter `include: { skill: true }` sur `preparationTasks` dans `application.service.ts#getApplicationById` (et partout où une tâche de préparation est renvoyée) pour exposer le nom de la compétence liée.
-
-Une fois ces 4 points livrés côté `jobjourney-api`, le frontend pourra implémenter l'issue #9 sans contournement : afficher/créer/modifier/supprimer des compétences dans Settings, les rattacher à une étape d'entretien et à une tâche de préparation.
-
-## 🔮 V1.1 (après V1 déployée)
-
-- Google OAuth
-- Score de préparation amélioré
 - Analytics enrichis
-- Bouton "Partager" fonctionnel
-- Bouton "Démarrer Zoom" fonctionnel
-- Endpoint `/progression` backend (compétences, questions récurrentes, historique)
+- Bouton « Partager » fonctionnel (aujourd'hui présent sans action sur la fiche candidature)
+- Bouton « Démarrer Zoom » fonctionnel (aujourd'hui présent sans action sur l'étape d'entretien active)
 
 ## 🔮 V2 (vision long terme)
 
 - IA d'analyse des notes d'entretien
 - Suggestions de révision
 - Application mobile
-- Import automatique d'offres
+- Import automatique d'offres — déjà amorcé : import d'une offre collée avec l'IA (#23, #24, #29)
 
 ## Décisions importantes
 
@@ -228,5 +173,6 @@ Une fois ces 4 points livrés côté `jobjourney-api`, le frontend pourra implé
 - Police : Inter (remplace Geist)
 - Palette : Material You tokens extraits des maquettes Stitch (hex)
 - Dark mode désactivé volontairement (override CSS)
-- Google OAuth → reporté en V1.1
+- Fonctionnalité qui touche les deux dépôts : une issue par dépôt, liées par `Depends on matchls/jobjourney-api#N` ; contrat (route, corps, réponse, codes d'erreur) écrit dans l'issue API ; API fusionnée et déployée avant la PR frontend ; changements API additifs uniquement
+- Google OAuth : hors V1, livré en V1.1 (issue #12)
 - Pas de librairie de dates ajoutée (date-fns, dayjs...) pour le temps relatif — fonction maison suffisante pour le besoin (jours/semaines/mois)
