@@ -23,7 +23,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex h-screen bg-background">
       <AppSidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
-        <AppHeader onMenuClick={() => setMenuOpen(true)} />
+        <AppHeader open={menuOpen} onMenuClick={() => setMenuOpen(true)} />
         <main className="flex-1 overflow-auto p-4 md:p-6">{children}</main>
       </div>
     </div>

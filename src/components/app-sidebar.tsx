@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -32,6 +33,15 @@ export function AppSidebar({
 }) {
   const pathname = usePathname();
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
   return (
     <>
       {/* Mobile: the sidebar is an off-canvas drawer over a backdrop. */}
@@ -45,7 +55,7 @@ export function AppSidebar({
       <aside
         className={cn(
           "w-64 bg-sidebar text-sidebar-foreground flex flex-col h-screen fixed inset-y-0 left-0 z-40 transition-transform md:sticky md:top-0 md:translate-x-0",
-          open ? "translate-x-0" : "-translate-x-full",
+          open ? "translate-x-0" : "-translate-x-full invisible md:visible",
         )}
       >
         {/* Logo */}
