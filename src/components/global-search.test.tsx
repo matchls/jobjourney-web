@@ -129,7 +129,7 @@ function Workspace() {
 
   return (
     <>
-      <AppHeader />
+      <AppHeader open={false} onMenuClick={() => {}} />
       <nav>
         <button type="button" onClick={() => urlStore.go("/kanban")}>
           Aller au Kanban
@@ -227,8 +227,8 @@ describe("AppHeader — barre de recherche globale", () => {
     await userEvent.type(globalSearchField(), "Alpha{Enter}");
     expect(listedCompanies()).toEqual(["Alpha Corp"]);
 
-    // Same route, only the query string changes: the list is not remounted, so
-    // the new term has to be picked up by the component already running.
+    // Same route, only the query string changes: the keyed list must remount on
+    // the new term.
     await userEvent.clear(globalSearchField());
     await userEvent.type(globalSearchField(), "Beta{Enter}");
 
