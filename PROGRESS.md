@@ -138,16 +138,17 @@
 - Navigation responsive sur mobile, première version (PR #54)
 
 - En-têtes de sécurité frontend (issue #48) : `next.config.ts` envoie sur toutes les routes `Content-Security-Policy: frame-ancestors 'none'` (anti-clickjacking), `X-Content-Type-Options: nosniff` et `Referrer-Policy: strict-origin-when-cross-origin` ; `X-Powered-By` désactivé. Pas de CSP complète ni de Permissions-Policy (hors périmètre / non justifiée)
+- Recherche globale du header (issue #51) : le champ du header est un formulaire (`role="search"`) qui envoie vers `/applications?q=<terme>` ; le paramètre `q` reste la source de vérité du filtre texte de la liste. Re-soumettre le même terme depuis le header après l'avoir affiné dans le champ de la page ne fait rien (la query string ne change pas)
 
 ## 🔄 En cours
 
-- Navigation responsive sur mobile, suite de la PR #54 — PR #56 ouverte (`fix/mobile-responsive-sidebar`), en attente de relecture
+- Onglet Recherche (#51) — PR #53 en cours de correction, en attente de relecture
 
 ## ⏭️ Prochaine étape
 
 Issues ouvertes, dans l'ordre recommandé :
 
-1. #51 — Corriger l'onglet Recherche (bug) — PR #53 ouverte
+1. #51 — Corriger l'onglet Recherche (bug) — PR #53 à fusionner
 2. #42 à #45 — Audits de clôture : technique, produit/UX/a11y, production/CI, portfolio/doc
 3. #46 — Synthèse finale des audits (en dernier)
 
