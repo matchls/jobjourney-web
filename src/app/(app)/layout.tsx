@@ -15,7 +15,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isLoading && !user && !isUnavailable) {
-      router.push("/login");
+      router.replace("/login");
     }
   }, [user, isLoading, isUnavailable, router]);
 

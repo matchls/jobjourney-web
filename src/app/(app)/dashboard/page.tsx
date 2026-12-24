@@ -16,13 +16,13 @@ import { useDashboard } from "@/hooks/use-dashboard";
 import { LoadError } from "@/components/load-error";
 
 export default function DashboardPage() {
-  const { data, isLoading, isError, error } = useDashboard();
+  const { data, isLoading, isLoadingError, error } = useDashboard();
 
   if (isLoading) {
     return <p className="p-6 text-sm text-muted-foreground">Chargement...</p>;
   }
 
-  if (isError) {
+  if (isLoadingError) {
     return (
       <LoadError
         title="Impossible de charger le tableau de bord"

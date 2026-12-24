@@ -16,7 +16,7 @@ export default function KanbanPage() {
   const {
     data: applications = [],
     isLoading,
-    isError,
+    isLoadingError,
     error,
   } = useApplications();
 
@@ -31,7 +31,7 @@ export default function KanbanPage() {
     );
   }
 
-  if (isError) {
+  if (isLoadingError) {
     return (
       <LoadError
         title="Impossible de charger les candidatures"
