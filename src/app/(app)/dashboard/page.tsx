@@ -13,12 +13,22 @@ import {
   Circle,
 } from "lucide-react";
 import { useDashboard } from "@/hooks/use-dashboard";
+import { LoadError } from "@/components/load-error";
 
 export default function DashboardPage() {
-  const { data, isLoading } = useDashboard();
+  const { data, isLoading, isError, error } = useDashboard();
 
   if (isLoading) {
     return <p className="p-6 text-sm text-muted-foreground">Chargement...</p>;
+  }
+
+  if (isError) {
+    return (
+      <LoadError
+        title="Impossible de charger le tableau de bord"
+        message={error.message}
+      />
+    );
   }
 
   const firstInterview = data?.upcomingInterviews[0];

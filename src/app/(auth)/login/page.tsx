@@ -58,6 +58,7 @@ export default function LoginPage() {
   } = useMutation({
     mutationFn: (data: { email: string; password: string }) =>
       apiClient.post<{ user: User }>("/auth/login", data),
+    meta: { skipSessionCheck: true },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["auth", "me"] });
       router.push("/dashboard");

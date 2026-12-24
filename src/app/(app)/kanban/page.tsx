@@ -2,6 +2,7 @@
 
 import { useApplications } from "@/hooks/use-applications";
 import { KanbanColumn } from "@/components/kanban/kanban-column";
+import { LoadError } from "@/components/load-error";
 import type { Application, ApplicationStatus } from "@/types";
 
 const COLUMNS: { status: ApplicationStatus; label: string }[] = [
@@ -12,7 +13,12 @@ const COLUMNS: { status: ApplicationStatus; label: string }[] = [
   { status: "REJECTED", label: "Refusé" },
 ];
 export default function KanbanPage() {
-  const { data: applications = [], isLoading } = useApplications();
+  const {
+    data: applications = [],
+    isLoading,
+    isError,
+    error,
+  } = useApplications();
 
   const byStatus = (status: ApplicationStatus): Application[] =>
     applications.filter((app) => app.status === status);
@@ -22,6 +28,15 @@ export default function KanbanPage() {
       <div className="flex items-center justify-center h-full">
         <p className="text-sm text-muted-foreground">Chargement...</p>
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <LoadError
+        title="Impossible de charger les candidatures"
+        message={error.message}
+      />
     );
   }
 
