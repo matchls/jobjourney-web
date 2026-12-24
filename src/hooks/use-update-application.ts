@@ -38,6 +38,7 @@ export function useUpdateApplication() {
       // A status change (e.g. moving a card between Kanban columns) also
       // changes the dashboard's per-status counters.
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
     },
   });
 }

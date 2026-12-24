@@ -8,6 +8,8 @@ export function useDeleteApplication() {
     mutationFn: (id: string) => apiClient.delete(`/applications/${id}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["applications"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
     },
   });
 }

@@ -28,6 +28,8 @@ export function useCreateApplication() {
       apiClient.post<Application>("/applications", data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["applications"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
     },
   });
 }

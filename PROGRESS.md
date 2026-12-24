@@ -140,6 +140,7 @@
 - En-têtes de sécurité frontend (issue #48) : `next.config.ts` envoie sur toutes les routes `Content-Security-Policy: frame-ancestors 'none'` (anti-clickjacking), `X-Content-Type-Options: nosniff` et `Referrer-Policy: strict-origin-when-cross-origin` ; `X-Powered-By` désactivé. Pas de CSP complète ni de Permissions-Policy (hors périmètre / non justifiée)
 - Recherche globale du header (issue #51, PR #53) : le champ du header est un formulaire (`role="search"`) qui envoie vers `/applications?q=<terme>` ; le paramètre `q` reste la source de vérité du filtre texte de la liste. Re-soumettre le même terme depuis le header après l'avoir affiné dans le champ de la page ne fait rien (la query string ne change pas)
 - Mise à jour de Next.js 16.5.3 et suppression de `src/middleware.ts`, qui ne faisait rien (issue #62, issue de l’audit #42) : `npm audit --omit=dev` ne remonte plus rien ; pas de `proxy` de remplacement
+- Rafraîchissement du Dashboard et de la Progression (issue #63, issue de l'audit #42) : les mutations de `src/hooks` invalident `["dashboard"]` et/ou `["progression"]` selon ce que l'API lit réellement. Cocher une tâche n'invalide rien (la Progression compte les compétences liées, pas les tâches terminées)
 
 ## 🔄 En cours
 
