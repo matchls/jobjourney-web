@@ -321,6 +321,7 @@ describe("AppHeader — barre de recherche globale", () => {
       data: undefined,
       isLoading: false,
       isError: true,
+      isLoadingError: true,
       error: new Error("API indisponible"),
     });
     renderWorkspace();

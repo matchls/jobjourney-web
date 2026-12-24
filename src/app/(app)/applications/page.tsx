@@ -17,9 +17,9 @@ import {
   Trash2,
   ArrowUpDown,
   AlertCircle,
-  AlertTriangle,
 } from "lucide-react";
 import { useApplications } from "@/hooks/use-applications";
+import { LoadError } from "@/components/load-error";
 import { useDeleteApplication } from "@/hooks/use-delete-application";
 import { NewApplicationDialog } from "@/components/applications/new-application-dialog";
 import {
@@ -197,7 +197,7 @@ function StepProgress({ app }: { app: Application }) {
 }
 
 function ApplicationsList({ initialSearch }: { initialSearch: string }) {
-  const { data: applications = [], isLoading, isError, error } =
+  const { data: applications = [], isLoading, isLoadingError, error } =
     useApplications();
   // Seeded from the URL, then edited locally: the term typed here filters on
   // every keystroke, without pushing a navigation per character.
@@ -426,16 +426,11 @@ function ApplicationsList({ initialSearch }: { initialSearch: string }) {
       {/* Liste */}
       {isLoading ? (
         <p className="text-sm text-muted-foreground">Chargement...</p>
-      ) : isError ? (
-        <div className="p-8 border border-destructive/30 bg-destructive/5 rounded-xl flex flex-col items-center gap-2 text-center">
-          <AlertTriangle size={20} className="text-destructive" />
-          <p className="text-sm font-semibold text-destructive">
-            Impossible de charger les candidatures
-          </p>
-          <p className="text-xs text-muted-foreground max-w-xs mx-auto leading-relaxed">
-            {error?.message ?? "Une erreur est survenue. Réessayez plus tard."}
-          </p>
-        </div>
+      ) : isLoadingError ? (
+        <LoadError
+          title="Impossible de charger les candidatures"
+          message={error.message}
+        />
       ) : sortedApplications.length === 0 ? (
         <div className="p-12 border border-dashed border-border rounded-xl flex flex-col items-center gap-3 text-center">
           <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center">

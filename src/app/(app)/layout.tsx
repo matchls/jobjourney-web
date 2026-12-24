@@ -5,17 +5,31 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { AppSidebar } from "@/components/app-sidebar";
 import { AppHeader } from "@/components/app-header";
+import { LoadError } from "@/components/load-error";
+import { Button } from "@/components/ui/button";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, isUnavailable, retry } = useAuth();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (!isLoading && !user) {
-      router.push("/login");
+    if (!isLoading && !user && !isUnavailable) {
+      router.replace("/login");
     }
-  }, [user, isLoading, router]);
+  }, [user, isLoading, isUnavailable, router]);
+
+  if (isUnavailable) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 p-6">
+        <LoadError
+          title="Impossible de contacter le serveur"
+          message="Vérifiez votre connexion, puis réessayez."
+        />
+        <Button onClick={retry}>Réessayer</Button>
+      </div>
+    );
+  }
 
   if (isLoading || !user) return null;
 
