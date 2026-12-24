@@ -6,7 +6,7 @@
 - Connexion repo GitHub (origin/main)
 - CLAUDE.md + règles de collaboration
 - Setup shadcn/ui, TanStack Query, client HTTP, types TypeScript
-- Auth : login, register, middleware de protection des routes
+- Auth : login, register, protection des routes côté client (`(app)/layout.tsx` redirige vers `/login`)
 - `src/hooks/use-applications.ts` — GET /applications
 - `src/hooks/use-create-application.ts` — POST /applications
 - `src/hooks/use-application.ts` — GET /applications/:id
@@ -139,6 +139,7 @@
 - Navigation responsive sur mobile, suite : accessibilité de la sidebar et tests (PR #56)
 - En-têtes de sécurité frontend (issue #48) : `next.config.ts` envoie sur toutes les routes `Content-Security-Policy: frame-ancestors 'none'` (anti-clickjacking), `X-Content-Type-Options: nosniff` et `Referrer-Policy: strict-origin-when-cross-origin` ; `X-Powered-By` désactivé. Pas de CSP complète ni de Permissions-Policy (hors périmètre / non justifiée)
 - Recherche globale du header (issue #51, PR #53) : le champ du header est un formulaire (`role="search"`) qui envoie vers `/applications?q=<terme>` ; le paramètre `q` reste la source de vérité du filtre texte de la liste. Re-soumettre le même terme depuis le header après l'avoir affiné dans le champ de la page ne fait rien (la query string ne change pas)
+- Mise à jour de Next.js 16.5.3 et suppression de `src/middleware.ts`, qui ne faisait rien (issue #62, issue de l’audit #42) : `npm audit --omit=dev` ne remonte plus rien ; pas de `proxy` de remplacement
 
 ## 🔄 En cours
 
