@@ -18,6 +18,8 @@ export function useDeleteInterviewStep() {
       queryClient.invalidateQueries({
         queryKey: ["applications", variables.applicationId],
       });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
     },
   });
 }

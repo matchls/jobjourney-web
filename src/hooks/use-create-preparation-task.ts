@@ -22,6 +22,10 @@ export function useCreatePreparationTask() {
       queryClient.invalidateQueries({
         queryKey: ["applications", variables.applicationId],
       });
+      // Progression counts skill usage, so only a linked task changes it.
+      if (variables.skillId) {
+        queryClient.invalidateQueries({ queryKey: ["progression"] });
+      }
     },
   });
 }

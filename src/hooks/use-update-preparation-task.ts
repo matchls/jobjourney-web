@@ -17,10 +17,14 @@ export function useUpdatePreparationTask() {
         `/applications/${applicationId}/preparation-tasks/${taskId}`,
         data,
       ),
-    onSuccess: (_, { applicationId }) => {
+    onSuccess: (_, { applicationId, skillId }) => {
       queryClient.invalidateQueries({
         queryKey: ["applications", applicationId],
       });
+      // Progression counts skill links, not completion. null means unlinked.
+      if (skillId !== undefined) {
+        queryClient.invalidateQueries({ queryKey: ["progression"] });
+      }
     },
   });
 }

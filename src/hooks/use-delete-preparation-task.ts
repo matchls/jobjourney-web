@@ -18,6 +18,7 @@ export function useDeletePreparationTask() {
       queryClient.invalidateQueries({
         queryKey: ["applications", variables.applicationId],
       });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
     },
   });
 }

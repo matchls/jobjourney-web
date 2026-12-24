@@ -1,12 +1,16 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import ApplicationsPage from "./applications/page";
 import DashboardPage from "./dashboard/page";
 import KanbanPage from "./kanban/page";
 import AppLayout from "./layout";
 
 const replace = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace }),
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("@/components/app-sidebar", () => ({ AppSidebar: () => null }));
 vi.mock("@/components/app-header", () => ({ AppHeader: () => null }));
 
@@ -40,6 +44,7 @@ describe("load errors", () => {
   it.each([
     ["dashboard", <DashboardPage key="d" />, ["dashboard"], { upcomingInterviews: [], stats: { total: 0, byStatus: {} } }],
     ["kanban", <KanbanPage key="k" />, ["applications"], []],
+    ["applications", <ApplicationsPage key="a" />, ["applications"], []],
   ])(
     "keeps the %s data when a refetch fails",
     async (_name, page, queryKey, data) => {

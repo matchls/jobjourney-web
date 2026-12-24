@@ -144,6 +144,7 @@
   - Dashboard et Kanban affichent une erreur (`components/load-error.tsx`) au lieu de zéros ou de colonnes vides
   - `lib/query-client.ts` : un 401 avec un utilisateur en cache vide le cache et renvoie vers `/login` (le formulaire de connexion est exclu)
   - Un 500 ou une erreur réseau ne déconnecte pas ; si le premier `/auth/me` échoue ainsi, le layout propose « Réessayer »
+- Rafraîchissement du Dashboard et de la Progression (issue #63, issue de l'audit #42) : les mutations de `src/hooks` invalident `["dashboard"]` et/ou `["progression"]` selon ce que l'API lit réellement. Cocher une tâche n'invalide rien (la Progression compte les compétences liées, pas les tâches terminées)
 
 ## 🔄 En cours
 

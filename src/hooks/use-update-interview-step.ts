@@ -24,6 +24,7 @@ export function useUpdateInterviewStep() {
         queryKey: ["applications", applicationId],
       });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
     },
   });
 }

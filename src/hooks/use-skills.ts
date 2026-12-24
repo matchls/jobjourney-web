@@ -16,6 +16,7 @@ export function useCreateSkill() {
     mutationFn: (name: string) => apiClient.post<Skill>("/skills", { name }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["skills"] });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
     },
   });
 }
@@ -28,6 +29,7 @@ export function useUpdateSkill() {
       apiClient.patch<Skill>(`/skills/${skillId}`, { name }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["skills"] });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
       queryClient.invalidateQueries({ queryKey: ["applications"] });
     },
   });
@@ -40,6 +42,7 @@ export function useDeleteSkill() {
     mutationFn: (skillId: string) => apiClient.delete<void>(`/skills/${skillId}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["skills"] });
+      queryClient.invalidateQueries({ queryKey: ["progression"] });
       queryClient.invalidateQueries({ queryKey: ["applications"] });
     },
   });

@@ -197,7 +197,7 @@ function StepProgress({ app }: { app: Application }) {
 }
 
 function ApplicationsList({ initialSearch }: { initialSearch: string }) {
-  const { data: applications = [], isLoading, isError, error } =
+  const { data: applications = [], isLoading, isLoadingError, error } =
     useApplications();
   // Seeded from the URL, then edited locally: the term typed here filters on
   // every keystroke, without pushing a navigation per character.
@@ -426,7 +426,7 @@ function ApplicationsList({ initialSearch }: { initialSearch: string }) {
       {/* Liste */}
       {isLoading ? (
         <p className="text-sm text-muted-foreground">Chargement...</p>
-      ) : isError ? (
+      ) : isLoadingError ? (
         <LoadError
           title="Impossible de charger les candidatures"
           message={error.message}
